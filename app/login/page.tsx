@@ -177,7 +177,7 @@ const Login = () => {
   return (
     <div className="min-h-screen flex flex-col md:flex-row items-center justify-center bg-black">
       <motion.div
-        className="w-full md:w-1/2 flex flex-col justify-center font-serif shadow-md bg-gray-900 min-h-[40vh] md:h-screen border-b-2 md:border-b-0 md:border-r-2 border-gray-700"
+        className="w-full md:w-1/2 flex flex-col justify-center shadow-md bg-gray-900 min-h-[40vh] md:h-screen border-b-2 md:border-b-0 md:border-r-2 border-gray-700"
         initial={{ opacity: 0, x: isMobile ? 0 : -50, y: isMobile ? -50 : 0 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -193,7 +193,7 @@ const Login = () => {
         />
       </motion.div>
       <motion.div
-        className="bg-black w-full md:w-1/2 flex flex-col justify-center font-serif shadow-md py-8 md:py-0 md:h-full border-gray-700"
+        className="bg-black w-full md:w-1/2 flex flex-col justify-center shadow-md py-8 md:py-0 md:h-full border-gray-700"
         initial={{ opacity: 0, x: isMobile ? 0 : 50, y: isMobile ? 50 : 0 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -207,7 +207,7 @@ const Login = () => {
           onSubmit={handleSubmit}
         >
           <select
-            className="border-1 cursor-pointer border-gray-800 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light bg-gray-900 text-white"
+            className="border-1 cursor-pointer border-gray-700 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light bg-gray-900 text-white"
             value={role}
             onChange={(e) => setRole(e.target.value)}
           >
@@ -218,14 +218,14 @@ const Login = () => {
           <input
             type="text"
             placeholder={role === 'admin' ? 'Admin ID' : role === 'chair' ? 'Chair ID' : 'Participant ID'}
-            className="border-1 border-gray-800 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light"
+            className="border-1 border-gray-700 bg-gray-900 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light"
             value={participantId}
             onChange={(e) => setParticipantId(e.target.value)}
           />
           <input
             type="password"
             placeholder="Password"
-            className="border-2 border-gray-800 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light"
+            className="border-1 border-gray-700 bg-gray-900 p-2 mb-4 rounded-md w-full max-w-xs h-10 font-light"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

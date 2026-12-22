@@ -43,9 +43,10 @@ const Page = () => {
   );
   const modals = useModalManager();
 
+  const { fetchSpeeches } = speechAPI;
   useEffect(() => {
-    speechAPI.fetchSpeeches();
-  }, [speechAPI]);
+    fetchSpeeches();
+  }, [fetchSpeeches]);
 
   const handleSpeechSwitch = useCallback((newSpeech: Speech | null) => {
     if (speechForm.hasUnsavedChanges) {
@@ -130,17 +131,17 @@ const Page = () => {
           `,
         }}
       >
-        <ul className={`outline ${isMobile ? 'w-full mb-4' : 'w-1/4'} rounded-2xl p-4 bg-gradient-to-b from-gray-900 to-gray-950 shadow-xl border border-gray-800 ${isMobile ? 'animate-slidein-down' : 'animate-slidein-left'}`}>
-          <div className="flex space-x-2 p-2">
+        <ul className={`${isMobile ? 'w-full mb-4' : 'w-1/4'} rounded-2xl p-4 bg-gradient-to-b from-gray-900 to-gray-950 shadow-xl border border-gray-800 ${isMobile ? 'animate-slidein-down' : 'animate-slidein-left'}`}>
+          <div className="flex items-center space-x-2 mb-4">
             <input
               type="text"
-              placeholder="Enter your speech name..."
+              placeholder="Search speeches..."
               onChange={(e) => setSearchQuery(e.target.value)}
               value={searchQuery}
-              className="outline w-full rounded-2xl p-2 mb-4 bg-gray-800 border border-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all duration-200"
+              className="w-full min-w-0 rounded-2xl p-2 bg-gray-800 border border-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all duration-200"
             />
             <div>
-              <MagnifyingGlassCircleIcon className="w-10 h-12 text-white" />
+              <MagnifyingGlassCircleIcon className="w-10 h-10 text-white" />
             </div>
           </div>
           <div className="space-y-2">
@@ -148,13 +149,13 @@ const Page = () => {
               filteredSpeeches.map((speech, idx) => (
                 <li
                   key={speech.speechID}
-                  className={`outline rounded-2xl p-4 mb-2 backdrop-blur-sm border border-gray-700 animate-fadein-up delay-[${idx * 50}ms] group hover-interactive ` +
+                  className={`rounded-2xl p-4 mb-2 cursor-pointer backdrop-blur-sm border border-gray-700 animate-fadein-up delay-[${idx * 50}ms] group hover-interactive ` +
                     (selectedSpeech?.speechID === speech.speechID
                       ? "bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg shadow-blue-500/30 scale-[1.03] border-blue-400"
                       : "bg-gray-800/50 hover:bg-gradient-to-r hover:from-gray-700/80 hover:to-gray-600/80 hover:border-blue-400")}
                   onClick={() => handleSpeechSwitch(speech)}
                 >
-                  <h2 className="text-lg font-bold animate-text-pop group-hover:text-blue-300 transition-colors duration-300">{speech.title}</h2>
+                  <h2 className={`text-lg font-bold animate-text-pop transition-colors duration-300 ${selectedSpeech?.speechID === speech.speechID ? "" : "group-hover:text-blue-300"}`}>{speech.title}</h2>
                   <p className="text-gray-300 group-hover:text-gray-200 transition-colors duration-300">
                     {speech.content.length > 18
                       ? speech.content.slice(0, 16) + "..."
@@ -163,7 +164,7 @@ const Page = () => {
                 </li>
               ))
             ) : (
-              <div className="outline rounded-2xl p-6 text-center bg-gray-800/30 border border-gray-700 animate-fadein-up">
+              <div className="rounded-2xl p-6 text-center bg-gray-800/30 border border-gray-700 animate-fadein-up">
                 <p className="text-gray-400 mb-2">No speeches found</p>
                 <div className="text-4xl mb-3 animate-wiggle">📝</div>
                 <p className="text-blue-400">
@@ -173,29 +174,29 @@ const Page = () => {
             )}
           </div>
         </ul>
-        <div className={`${isMobile ? 'w-full' : 'w-full'} space-y-2 p-4 animate-slidein-up`}>
-          <div className={`${isMobile ? 'w-full flex-col mx-0' : 'w-8/9 mx-8'} pb-2 flex ${isMobile ? 'space-y-3' : 'items-center'}`}>
-            <p className={`text-4xl font-bold ${isMobile ? 'mx-0 text-center' : 'mx-4'} bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-600 drop-shadow-lg animate-text-pop`}>
+        <div className={`w-full min-w-0 space-y-2 p-4 animate-slidein-up`}>
+          <div className={`${isMobile ? 'flex-col' : 'gap-4'} w-full pb-2 flex ${isMobile ? 'space-y-3' : 'items-center'}`}>
+            <h1 className={`text-3xl lg:text-4xl font-extrabold text-white animate-text-pop ${isMobile ? 'text-center' : ''}`}>
               {userRole.getUserName()}&apos;s Speech Repository
-            </p>
+            </h1>
             <div className={`flex ${isMobile ? 'w-full justify-center flex-wrap gap-2' : 'space-x-4 ml-auto'}`}>
               <button
                 onClick={() => handleSpeechSwitch(null)}
-                className="bg-gray-500 cursor-pointer text-white rounded-2xl p-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-gray-600 active:scale-95 focus:scale-105 animate-btn-pop"
+                className="bg-gray-500 cursor-pointer text-white rounded-2xl px-3 py-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-gray-600 active:scale-95 focus:scale-105 animate-btn-pop"
               >
                 <p className="inline-block">New</p>
                 <DocumentPlusIcon className="w-6 h-6 inline-block" />
               </button>
               <button
                 onClick={modals.openCountryOverlay}
-                className="bg-purple-500 cursor-pointer text-white rounded-2xl p-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-purple-600 active:scale-95 focus:scale-105 animate-btn-pop"
+                className="bg-purple-500 cursor-pointer text-white rounded-2xl px-3 py-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-purple-600 active:scale-95 focus:scale-105 animate-btn-pop"
               >
                 <p className="inline-block">Tags</p>
                 <TagIcon className="h-6 w-6 inline-block" />
               </button>
               <button
                 onClick={handleSaveSpeech}
-                className="bg-blue-500 cursor-pointer text-white rounded-2xl p-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-blue-600 active:scale-95 focus:scale-105 animate-btn-pop"
+                className="bg-blue-500 cursor-pointer text-white rounded-2xl px-3 py-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-blue-600 active:scale-95 focus:scale-105 animate-btn-pop"
                 disabled={!userRole.isParticipant}
               >
                 <p className="inline-block">
@@ -205,7 +206,7 @@ const Page = () => {
               </button>
               <button
                 onClick={handleDeleteClick}
-                className="bg-red-500 cursor-pointer text-white rounded-2xl p-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-red-600 active:scale-95 focus:scale-105 animate-btn-pop"
+                className="bg-red-500 cursor-pointer text-white rounded-2xl px-3 py-2 shadow-md flex items-center space-x-1 transition-all duration-200 hover:bg-red-600 active:scale-95 focus:scale-105 animate-btn-pop"
                 disabled={!userRole.isParticipant}
               >
                 <p className="inline-block">Delete</p>
@@ -214,7 +215,7 @@ const Page = () => {
             </div>
           </div>
           {speechForm.speechTags.length > 0 && (
-            <div className={`${isMobile ? '' : 'space-x-2'} mb-2 ${isMobile ? 'mx-0' : 'mx-12'} p-2 animate-fadein`}>
+            <div className={`${isMobile ? '' : 'space-x-2'} mb-2 py-2 animate-fadein`}>
               <p className={`text-lg text-gray-300 ${isMobile ? 'block' : 'inline-block'} mb-2`}>Tags:</p>
               <div className={`${isMobile ? 'flex flex-wrap gap-2' : 'space-x-2 inline-block'}`}>
                 {speechForm.speechTags.map((tag, idx) => (
@@ -231,27 +232,28 @@ const Page = () => {
           )}
           <div className="relative">
             <textarea
-              className={`block ${isMobile ? 'w-full' : 'w-8/9'} outline rounded-2xl ${isMobile ? 'mx-0' : 'mx-8'} p-4 bg-gray-800/50 border border-gray-700 focus:border-blue-500 animate-fadein-up hover-interactive-large`}
+              className={`block w-full rounded-2xl p-4 bg-gray-800/50 border border-gray-700 focus:border-blue-500 animate-fadein-up hover-interactive-large`}
+              rows={1}
               placeholder="Write your title here..."
               onChange={(e) => speechForm.setHeading(e.target.value)}
               style={{ resize: "none" }}
               value={speechForm.heading}
             ></textarea>
-            <div className={`text-right text-gray-400 text-sm pr-6 pt-1 ${isMobile ? 'mr-0' : 'mr-8'}`}>
-              {speechForm.heading.length} characters / 72 characters
+            <div className={`text-right text-gray-400 text-sm pt-1`}>
+              {speechForm.heading.length} / 72 characters
             </div>
           </div>
           
           <div className="relative">
             <textarea
-              className={`outline ${isMobile ? 'w-full' : 'w-8/9'} rounded-2xl ${isMobile ? 'mx-0' : 'mx-8'} p-4 ${isMobile ? 'h-64' : 'h-187'} bg-gray-800/50 border border-gray-700 focus:border-blue-500 animate-fadein-up hover-interactive-large`}
+              className={`block w-full rounded-2xl p-4 ${isMobile ? 'h-64' : 'h-187'} bg-gray-800/50 border border-gray-700 focus:border-blue-500 animate-fadein-up hover-interactive-large`}
               placeholder="Write your speech here..."
               onChange={(e) => speechForm.setContent(e.target.value)}
               value={speechForm.content}
               style={{ resize: "none" }}
             ></textarea>
-            <div className={`text-right text-gray-400 text-sm pr-6 pt-1 ${isMobile ? 'mr-0' : 'mr-12'}`}>
-              {speechForm.content.length} characters / 7000 characters
+            <div className={`text-right text-gray-400 text-sm pt-1`}>
+              {speechForm.content.length} / 7000 characters
             </div>
           </div>
         </div>

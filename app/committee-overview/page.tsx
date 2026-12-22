@@ -99,7 +99,7 @@ const Page = () => {
         <div className='flex flex-col items-center pt-6 pb-20'>
           <h1 className='mb-8 md:mb-12'>
             <span className='text-3xl md:text-4xl font-extrabold block mb-2'>COMMITTEES</span>
-            <span className='text-base md:text-lg block'>Click on a Logo to explore</span>
+            <span className='text-base md:text-lg block'>Click on a logo to explore</span>
           </h1>
           
           <div className='w-full max-w-md mx-auto grid grid-cols-1 gap-12 pb-12'>
@@ -151,7 +151,7 @@ const Page = () => {
                       <div className='flex flex-col items-center justify-center'>
                         <h1 className='mb-0'>
                           <span className='text-4xl md:text-5xl lg:text-6xl font-extrabold block'>COMMITTEES</span>
-                          <span className='text-base md:text-lg block mt-2'>Click on a Logo to explore</span>
+                          <span className='text-base md:text-lg block mt-2'>Click on a logo to explore</span>
                         </h1>
                       </div>
                       
@@ -215,9 +215,7 @@ const Page = () => {
               <Link href="/home" className='cursor-pointer transition-all hover:scale-110 hover:text-blue-400'>
                 <div className='flex flex-col items-center justify-center h-full p-4'>
                   <div className='w-[100px] h-[100px] md:w-[120px] md:h-[120px] flex items-center justify-center mb-3'>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7m-14 0l2 2m0 0l7 7 7-7m-14 0l2-2" />
-                    </svg>
+                    <HomeIcon className='h-16 w-16' />
                   </div>
                   <h2 className='text-base md:text-lg lg:text-xl font-bold'>Back to Home</h2>
                 </div>
@@ -243,7 +241,7 @@ const Page = () => {
       <div ref={committeeDetailsRef} className={`scroll-mt-16 ${isMobile ? 'mt-4' : 'mt-8'} ${selectedCommittee ? "min-h-screen" : ""}`}>
         {selectedCommittee && (
           <div>
-            <div className={`committee-details-container ${isMobile ? 'px-2' : 'px-8'}`}>
+            <div className="committee-details-container relative w-full h-screen overflow-hidden">
               {selectedCommittee && renderCommitteeComponent()}
             </div>
           </div>

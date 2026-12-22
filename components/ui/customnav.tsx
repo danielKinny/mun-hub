@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSession } from "@/app/context/sessionContext";
 
 import {
   HomeModernIcon,
@@ -14,18 +15,30 @@ import {
   UserCircleIcon,
 } from "@heroicons/react/24/outline";
 
+type Role = 'delegate' | 'chair' | 'admin';
+
 type CustomNavProps = {
   activeLink?: string;
   className?: string;
-  role?: 'delegate' | 'chair' | 'admin';
+  role?: Role;
 };
+
+const navItems: { id: string; href: string; label: string; Icon: typeof HomeModernIcon; roles?: Role[] }[] = [
+  { id: 'home', href: '/home', label: 'Home', Icon: HomeModernIcon },
+  { id: 'committee-overview', href: '/committee-overview', label: 'Committee Overview', Icon: GlobeAltIcon },
+  { id: 'chair-tool', href: '/chair', label: 'Chair Tool', Icon: IdentificationIcon, roles: ['chair'] },
+  { id: 'admin', href: '/admin', label: 'Admin Tool', Icon: WrenchIcon, roles: ['admin'] },
+  { id: 'speechrepo', href: '/speechrepo', label: 'Speech Repo', Icon: DocumentIcon, roles: ['delegate', 'chair'] },
+  { id: 'glossary', href: '/glossary', label: 'MUN Glossary', Icon: BookOpenIcon, roles: ['delegate', 'chair'] },
+  { id: 'resolutions', href: '/resolutions', label: 'Resolutions', Icon: PencilSquareIcon, roles: ['delegate', 'chair'] },
+  { id: 'live-updates', href: '/live-updates', label: 'Live Updates', Icon: BoltIcon },
+];
+
+const itemClass = "flex items-center w-full p-2 rounded-lg text-lg lg:text-sm xl:text-base 2xl:text-xl cursor-pointer";
 
 const CustomNavComponent = ({ activeLink, className, role = 'delegate' }: CustomNavProps = {}) => {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleNavClick = () => {
-    if (menuOpen) setMenuOpen(false);
-  };
+  const { logout } = useSession();
 
   useEffect(() => {
     if (menuOpen) {
@@ -39,94 +52,54 @@ const CustomNavComponent = ({ activeLink, className, role = 'delegate' }: Custom
   }, [menuOpen]);
 
   return (
-    <>
-      <nav className={`w-full p-2 text-white border-b border-gray-700 bg-transparent ${className || ''} ${menuOpen ? 'menu-open' : ''}`}>
-        <div className="flex items-center justify-between md:hidden">
-          <span className="text-xl font-bold flex items-center">
-            <HomeModernIcon className="w-6 h-6 mr-2" />MUN Hub
-          </span>
-          <button
-            className="p-2 rounded focus:outline-none focus:ring-2 focus:ring-white click-effect"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Toggle navigation menu"
-          >
-            <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={menuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-            </svg>
-          </button>
-        </div>
-        <ul
-          className={`w-full md:flex flex-col md:flex-row justify-center items-center md:space-x-6 space-y-2 md:space-y-0 whitespace-nowrap font-semibold mt-2 md:mt-0
-            ${menuOpen ? 'flex' : 'hidden'} md:flex bg-gray-900 md:bg-transparent p-4 pt-12 md:p-0 rounded-lg md:rounded-none z-50 absolute md:static left-0 right-0 top-14 md:top-auto`}
+    <nav className={`w-full p-2 text-white border-b border-gray-700 bg-black ${className || ''} ${menuOpen ? 'menu-open' : ''}`}>
+      <div className="flex items-center justify-between lg:hidden">
+        <span className="text-xl font-bold flex items-center">
+          <HomeModernIcon className="w-6 h-6 mr-2" />MUN Hub
+        </span>
+        <button
+          className="p-2 rounded cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white click-effect"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
         >
-          {menuOpen && (
-            <div className="absolute top-4 right-4 md:hidden">
-              <button
+          <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={menuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+          </svg>
+        </button>
+      </div>
+      <ul
+        className={`${menuOpen ? 'flex' : 'hidden'} lg:flex flex-col lg:flex-row justify-center items-center gap-2 lg:gap-1 xl:gap-3 w-full whitespace-nowrap font-semibold
+          bg-gray-900 lg:bg-transparent p-4 lg:p-0 rounded-lg lg:rounded-none z-50 absolute lg:static left-0 right-0 top-15`}
+      >
+        {navItems
+          .filter(({ roles }) => !roles || roles.includes(role))
+          .map(({ id, href, label, Icon }) => (
+            <li key={id} className="click-effect w-full lg:w-auto">
+              <Link
+                href={href}
+                className={`${itemClass} ${activeLink === id ? 'bg-white text-black' : 'hover:bg-white hover:text-black'}`}
+                aria-current={activeLink === id ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
-                className="p-1.5 rounded-full hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-white click-effect"
-                aria-label="Close navigation menu"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-          )}
-          <li className={`inline-block click-effect ${activeLink === 'home' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}> 
-            <Link href="/home" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-              <HomeModernIcon className="w-5 h-5 mr-1" /> Home
-            </Link>
-          </li>
-          <li className={`inline-block click-effect relative group ${activeLink === 'committee-overview' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-            <Link href="/committee-overview" className="flex items-center text-lg md:text-xl focus:outline-none cursor-pointer" onClick={handleNavClick}>
-              <GlobeAltIcon className="w-5 h-5 mr-1" /> Committee Overview
-            </Link>
-          </li>
-          {role === 'chair' && (
-            <li className={`inline-block click-effect ${activeLink === 'chair-tool' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-              <Link href="/chair" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-                <IdentificationIcon className="w-5 h-5 mr-1" /> Chair Tool
+                <Icon className="w-5 h-5 mr-1" /> {label}
               </Link>
             </li>
-          )}
-          {role === 'admin' ? (
-            <li className={`inline-block click-effect ${activeLink === 'admin' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-              <Link href="/admin" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-                <WrenchIcon className="w-5 h-5 mr-1" /> Admin Tool
-              </Link>
-            </li>
-          ) : (
-            <>
-              <li className={`inline-block click-effect ${activeLink === 'speechrepo' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-                <Link href="/speechrepo" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-                  <DocumentIcon className="w-5 h-5 mr-1" /> Speech Repo
-                </Link>
-              </li>
-              <li className={`inline-block click-effect ${activeLink === 'glossary' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-                <Link href="/glossary" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-                  <BookOpenIcon className="w-5 h-5 mr-1" /> MUN Glossary
-                </Link>
-              </li>
-              <li className={`inline-block click-effect ${activeLink === 'resolutions' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-                <Link href="/resolutions" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-                  <PencilSquareIcon className="w-5 h-5 mr-1" /> Resolutions
-                </Link>
-              </li>
-            </>
-          )}
-          <li className={`click-effect ${activeLink === 'live-updates' ? 'bg-white text-black' : 'hover:bg-white hover:text-black'} p-2 rounded-lg w-full md:w-auto`}>
-            <Link href="/live-updates" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-              <BoltIcon className="w-5 h-5 mr-1" /> Live Updates
-            </Link>
-          </li>
-          <li className={`click-effect md:hidden bg-red-500 hover:bg-red-600 ${activeLink === 'logout' ? 'bg-white text-black' : ''} p-2 rounded-lg w-full md:w-auto`}>
-            <Link href="/login" className="flex items-center text-lg md:text-xl cursor-pointer" onClick={handleNavClick}>
-              <UserCircleIcon className="w-5 h-5 mr-1" /> Logout
-            </Link>
-          </li>
-        </ul>
-      </nav>
-    </>
+          ))}
+        <li className="click-effect w-full lg:w-auto">
+          <button
+            type="button"
+            className={`${itemClass} bg-red-500 hover:bg-red-600 text-white transition-colors`}
+            onClick={() => {
+              setMenuOpen(false);
+              logout();
+            }}
+          >
+            <UserCircleIcon className="w-5 h-5 mr-1" /> Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
   );
 };
 

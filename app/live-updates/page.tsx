@@ -45,8 +45,8 @@ const Page = () => {
   return (
     <ProtectedRoute>
         <div className="min-h-screen text-white pb-8 bg-black">
-            <h1 className="text-4xl md:text-6xl font-bold text-center p-4 animate-fadein bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
-                Live Updates
+            <h1 className="text-3xl md:text-5xl font-extrabold text-center px-4 py-6 animate-fadein text-white">
+                LIVE UPDATES
             </h1>
 
             {isLoading ? (
@@ -60,10 +60,10 @@ const Page = () => {
                     <li key={update.updateID} 
                         className={`group outline outline-gray-800 p-3 md:p-4 w-full h-auto md:h-[30rem] rounded-lg shadow-md flex flex-col ${isMobile ? '' : index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} cursor-pointer transform transition-all duration-300 ease-out hover:scale-[1.02] hover:shadow-xl hover:outline-gray-600 animate-slidein-up hover-interactive`}
                         style={{animationDelay: `${index * 0.1}s`}}>
-                        <div className={`w-full md:w-1/2 px-2 md:px-4 text-center ${isMobile ? 'mb-4' : ''} animate-text-pop`}
+                        <div className={`w-full md:w-1/2 px-2 md:px-4 text-center md:self-center ${isMobile ? 'mb-4' : ''} animate-text-pop`}
                              style={{animationDelay: `${index * 0.1 + 0.2}s`}}>
                             <h2 className="text-xl md:text-2xl bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent font-bold mb-2">{update.title}</h2>
-                            <p className="text-gray-400 mb-2 text-sm md:text-base">{new Date(update.time.slice(0,10)).toLocaleDateString() + " " + new Date(update.time).toLocaleTimeString()}</p>
+                            <p className="text-gray-400 mb-2 text-sm md:text-base">{new Date(update.time).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</p>
                             <p className="text-base md:text-lg">{update.content}</p>
                         </div>
                         <div className='w-full md:w-1/2 flex justify-center animate-slidein-left'

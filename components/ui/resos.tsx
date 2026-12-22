@@ -84,11 +84,11 @@ const ResosComp = () => {
               {resos.map((reso, index) => (
                 <button
                   key={index}
-                  className={`bg-white text-blue-900 outline outline-gray-800 rounded-lg cursor-pointer ${
+                  className={`bg-white text-blue-900 outline outline-gray-800 rounded-lg cursor-pointer font-bold ${
                     isMobile 
                       ? "w-full text-sm sm:text-base py-3 px-3 flex justify-center items-center min-h-[44px]" 
                       : "text-lg p-2 w-full"
-                  } transition-colors hover:bg-blue-50 font-bold`}
+                  } transition-colors hover:bg-blue-50`}
                   onClick={() => setReso(reso)}
                 >
                   <span className="text-center">{reso.name}</span>
@@ -104,7 +104,7 @@ const ResosComp = () => {
             <div className={`bg-white ${isMobile ? "w-full px-2" : "mb-2 p-2"}`}>
               <h1
                 className={`${
-                  isMobile ? "text-3xl sm:text-4xl py-1" : "text-9xl p-2"
+                  isMobile ? "text-3xl sm:text-4xl py-1" : "text-5xl lg:text-6xl xl:text-7xl 2xl:text-9xl p-2"
                 } text-center font-extrabold text-blue-900 drop-shadow-lg`}
               >
                 RESOLUTIONS
@@ -118,10 +118,10 @@ const ResosComp = () => {
           >
             <div
               className={`${
-                isMobile ? "text-sm sm:text-base" : "text-xl"
+                isMobile ? "text-sm sm:text-base" : "text-base lg:text-xl"
               } text-blue-900 bg-white p-3 ${
-                isMobile ? "min-h-[80px] w-full" : "min-h-[100px] w-[320px]"
-              } rounded outline outline-gray-800 transition-all duration-300 flex items-center justify-center shadow-sm font-bold`}
+                isMobile ? "min-h-[80px] w-full" : "min-h-[100px] w-[220px] lg:w-[320px]"
+              } rounded-lg outline outline-gray-800 transition-all duration-300 flex items-center justify-center shadow-sm`}
             >
               {reso ? (
                 reso.description

@@ -81,8 +81,8 @@ const Page = () => {
   }, [currentUser])
 
   useEffect( () => {
-    logBackIn();
-  }, [logBackIn]) // added logBackIn to dependencies
+    if (currentUser) logBackIn();
+  }, [currentUser, logBackIn]) // added logBackIn to dependencies
 
   // Only depend on currentUser for fetching resolutions
   useEffect(() => {

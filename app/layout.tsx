@@ -23,8 +23,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "mun-hub",
-  description: "ooga booga",
+  title: "MUN Hub",
+  description: "Speeches, resolutions, committees and live updates for Model United Nations delegates.",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
       </head>
@@ -43,7 +43,7 @@ export default function RootLayout({
           <AppWrapper>
             {children}
           </AppWrapper>
-          <Toaster />
+          <Toaster theme="dark" />
         </SessionProvider>
       </body>
     </html>
